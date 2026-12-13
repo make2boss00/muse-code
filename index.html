@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, "fetch");
+          if (desc && desc.get && !desc.set && desc.configurable) {
+            Object.defineProperty(window, "fetch", {
+              get: desc.get,
+              set: function () {},
+              configurable: true,
+              enumerable: desc.enumerable,
+            });
+          }
+        } catch (_) {}
+
+        window.addEventListener(
+          "error",
+          function (event) {
+            var src = (event && event.filename) || "";
+            var stack = (event && event.error && event.error.stack) || "";
+            if (
+              src.indexOf("chrome-extension://") === 0 ||
+              stack.indexOf("chrome-extension://") !== -1
+            ) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <title>Muse 兌換碼大隊接力站｜領碼後，我們一起大隊接力把愛傳下去</title>
+    <meta
+      name="description"
+      content="免註冊、單頁式 Muse 兌換碼大隊接力站：領碼後，我們一起大隊接力把愛傳下去，加入 Muse 後 48 小時內兌換，雙方各得 10 億枚代幣。"
+    />
+    <meta property="og:title" content="Muse 兌換碼大隊接力站｜領碼後，我們一起大隊接力把愛傳下去" />
+    <meta
+      property="og:description"
+      content="加入 Muse 後 48 小時內兌換，雙方各得 10 億枚代幣。公平輪替發放，免註冊即刻接力。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FFF9F6] text-[#352B42] antialiased selection:bg-[#FF85A1]/25 selection:text-[#352B42]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

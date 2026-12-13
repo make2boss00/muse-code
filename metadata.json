@@ -1,0 +1,6 @@
+{
+  "name": "Muse 邀請碼接力站",
+  "description": "免註冊、單頁式 Muse AI 邀請碼接力站：領一組碼，再把接力棒傳下去，加入 Muse 後 48 小時內兌換，雙方各得 10 億枚代幣。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
